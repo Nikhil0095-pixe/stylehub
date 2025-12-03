@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleHub | Fashion Hub</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff6f8;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1300px;
+      margin: auto;
+      padding: 1.2rem 2rem;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #cf4379;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.7rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #c33c70;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(255,182,193,0.3), rgba(255,255,255,0.5)),
+        url('https://images.unsplash.com/photo-1617137968427-85924c800a58?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      color: #3a2c2c;
+      background: rgba(255,255,255,0.6);
+      padding: 10px 25px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #5a4b4b;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .hero a {
+      padding: 12px 28px;
+      background: #d97fa1;
+      color: #fff;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background: #c86d90;
+    }
+
+    /* Section Titles */
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #333;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      width: 80px;
+      height: 3px;
+      background: #d97fa1;
+      display: block;
+      margin: 12px auto 0;
+    }
+
+    /* Product Cards */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+      color: #3b2f2f;
+    }
+
+    .card-content p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      background: #da0b5a;
+      color: #fff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #c86d90;
+    }
+
+    /* Brand Slider Section */
+    .brand-slider {
+      position: relative;
+      overflow: hidden;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .brand-track {
+      display: flex;
+      gap: 50px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 20px;
+      scrollbar-width: none;
+    }
+
+    .brand-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      text-align: center;
+    }
+
+    .brand img {
+      width: 120px;
+      height: 130px;
+      object-fit: contain;
+      opacity: 0.8;
+      border-radius: 15px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .brand img:hover {
+      transform: scale(1.1);
+      opacity: 1;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 182, 193, 0.8);
+      color: #fff;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 50%;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+
+    .slide-btn:hover {
+      background: #d97fa1;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .slide-btn.left {
+      left: -10px;
+    }
+
+    .slide-btn.right {
+      right: -10px;
+    }
+
+    /* About Section */
+    #about p {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffe6ec;
+      color: #333;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    footer .socials {
+      margin: 20px 0;
+    }
+
+    footer .socials a {
+      color: #d97fa1;
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 1.4rem;
+      transition: color 0.3s;
+    }
+
+    footer .socials a:hover {
+      color: #c86d90;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="logo">StyleHub</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>StyleHub — Born to Shine</h1>
+    <p>"Fashion fades, but your vibe is eternal."</p>
+    <a href="#collections">Shop the Look</a>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections">
+    <h2 class="section-title">Curated With Love</h2>
+    <div class="card-container">
+
+      <div class="card">
+        <img src="https://puls-img.chanel.com/1715690030146-image0compressedjpg_1298x974.jpg" alt="Perfumes">
+        <div class="card-content">
+          <h3>Perfume Diaries</h3>
+          <p>"Smell like dreams — because luxury begins with a scent."</p>
+          <a href="#" class="btn">Discover Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://e1.pxfuel.com/desktop-wallpaper/968/58/desktop-wallpaper-best-fashion-styles-for-men-virat-kohli-styilish.jpg" alt="Men Clothing">
+        <div class="card-content">
+          <h3>For Him</h3>
+          <p>"Bold, sleek, and effortlessly confident — redefine your style."</p>
+          <a href="#" class="btn">Explore</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.NaGhgCGct3i1do2yj79lfQHaJQ?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Women Clothing">
+        <div class="card-content">
+          <h3>For Her</h3>
+          <p>"She believed in fashion, and fashion made her unforgettable."</p>
+          <a href="#" class="btn">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://media-photos.depop.com/b1/39105634/1589010259_b87edcf55a5d42629d9437e4edf72441/P0.jpg" alt="Footwear">
+        <div class="card-content">
+          <h3>Footwear Magic</h3>
+          <p>"Fall in love with the rhythm of your run."</p>
+          <a href="#" class="btn">Step In</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://amsterdamvintagewatches.com/wp-content/uploads/2019/04/AVW-Rolex-Day-Date-18238-1992-2-Side.jpg" alt="Watch">
+        <div class="card-content">
+          <h3>Wrist Magic</h3>
+          <p>"Rolex defines the importance of time — where elegance meets precision."</p>
+          <a href="#" class="btn">Step In</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.pePX_eb0t0LzlZmmRFcMNAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Wallet">
+        <div class="card-content">
+          <h3>Wallet Wonder</h3>
+          <p>"Carry your confidence — where elegance meets function."</p>
+          <a href="#" class="btn">Step In</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section id="brands">
+    <h2 class="section-title">Loved By Top Brands</h2>
+    <div class="brand-slider">
+      <button class="slide-btn left" onclick="slideLeft()">&#10094;</button>
+
+      <div class="brand-track">
+        <div class="brand"><img src="https://tse4.mm.bing.net/th/id/OIP.oIlTkeyzsN-83OOLLCKCIQHaHa?cb=12&w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gucci"></div>
+        <div class="brand"><img src="https://i.pinimg.com/originals/03/a6/45/03a6456f76bc590663aff0a08d4e85be.png" alt="Zara"></div>
+        <div class="brand"><img src="https://tse4.mm.bing.net/th/id/OIP.68tu9e69MG20WMJe_M6c-wHaLH?cb=12&w=600&h=900&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Prada"></div>
+        <div class="brand"><img src="https://cdn.cliqueinc.com/posts/295939/best-chanel-lipsticks-295939-1681925381920-main.700x0c.jpg" alt="Chanel"></div>
+        <div class="brand"><img src="https://cdn.shopify.com/s/files/1/0502/9393/2199/files/CNY_Engraving.jpg?v=1704177444" alt="Dior"></div>
+        <div class="brand"><img src="https://tse2.mm.bing.net/th/id/OIP.kKmooR6TE659OMmSvNoq4gHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Louis Vuitton"></div>
+        <div class="brand"><img src="https://tse1.mm.bing.net/th/id/OIP.mlpIYzM5A1PKR48jMBiMZgHaHa?rs=1&pid=ImgDetMain" alt="Versace"></div>
+        <div class="brand"><img src="https://tse1.mm.bing.net/th/id/OIP.r7vxIY1EjzWeXUtkY-4fngHaHa?rs=1&pid=ImgDetMain" alt="Balenciaga"></div>
+      </div>
+
+      <button class="slide-btn right" onclick="slideRight()">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About StyleHub</h2>
+    <p>
+      <strong>StyleHub</strong> is where art meets attire — curated for dreamers, creators, and influencers who live for expression.  
+      Every design, color, and fragrance is a whisper of your story.  
+      <br><br>
+      <em>"We don’t follow trends. We create them."</em>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <h3>Let’s Stay Connected</h3>
+    <div class="socials">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-pinterest"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p>&copy; 2025 StyleHub | Designed with 💕 for Trendsetters</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const cards = document.querySelectorAll('.card');
+    function showCards() {
+      const triggerBottom = window.innerHeight * 0.9;
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < triggerBottom) {
+          card.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', showCards);
+    showCards();
+
+    // Brand slider functions
+    const brandTrack = document.querySelector('.brand-track');
+    function slideLeft() {
+      brandTrack.scrollBy({ left: -300, behavior: 'smooth' });
+    }
+    function slideRight() {
+      brandTrack.scrollBy({ left: 300, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
